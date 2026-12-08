@@ -1,0 +1,36 @@
+name: Bootstrap Village Life RP source
+
+on:
+  push:
+    branches: [feat/village-life-rp-mvp]
+    paths:
+      - '.bootstrap/source.zip.b64'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack-source:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'Upload source archive')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/village-life-rp-mvp
+          persist-credentials: true
+      - name: Unpack source archive
+        run: |
+          mkdir -p /tmp/vlrp-source
+          base64 -d .bootstrap/source.zip.b64 > /tmp/vlrp-source.zip
+          unzip -q /tmp/vlrp-source.zip -d /tmp/vlrp-source
+          cp -R /tmp/vlrp-source/village-life-rp/. .
+          rm -f .bootstrap/source.zip.b64
+          rmdir .bootstrap 2>/dev/null || true
+      - name: Commit extracted source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Village Life RP Three.js MVP source"
+          git push origin HEAD:feat/village-life-rp-mvp
