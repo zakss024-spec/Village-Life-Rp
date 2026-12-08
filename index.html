@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#17251b">
+  <title>Village Life RP</title>
+</head>
+<body>
+  <main id="game"></main>
+  <div id="hud">
+    <header class="topbar"><div><b>VILLAGE LIFE RP</b><small>OPEN WORLD VILLAGE</small></div><span id="connection">OFFLINE</span></header>
+    <div class="identity"><b id="player-name">Pemain</b><small id="online-count">0 pemain online</small></div>
+    <div id="notice">Masuk untuk mulai bermain</div>
+    <div class="controls"><div id="joystick"><div id="stick"></div></div><button id="jump" aria-label="Lompat">↑</button></div>
+    <button id="chat-toggle">CHAT</button>
+    <section id="chat-panel" class="hidden"><header><b>GLOBAL CHAT</b><button id="chat-close" aria-label="Tutup">×</button></header><div id="messages"></div><form id="chat-form"><input id="chat-input" maxlength="140" placeholder="Tulis pesan..." autocomplete="off"><button>KIRIM</button></form></section>
+    <section id="setup"><div class="setup-card"><small>SELAMAT DATANG DI</small><h1>VILLAGE LIFE <span>RP</span></h1><p>Jelajahi desa, temui pemain lain, dan mulai kehidupanmu.</p><label>Nama pemain</label><input id="name-input" maxlength="16" value="Pemain Baru"><label>Alamat server</label><input id="server-input" placeholder="wss://server-kamu.example"><button id="join">MASUK DESA</button><small class="hint">Masukkan alamat WebSocket server milikmu untuk bermain online.</small></div></section>
+  </div>
+  <script type="module" src="/client/src/main.js"></script>
+</body>
+</html>
