@@ -245,7 +245,8 @@ addEventListener("resize", () => {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
 });
 
-document.querySelector("#join").addEventListener("click", () => {
+document.querySelector("#entry-form").addEventListener("submit", e => {
+  e.preventDefault();
   playerName = document.querySelector("#name-input").value.trim().slice(0, 16) || "Pemain";
   document.querySelector("#player-name").textContent = playerName;
   const url = document.querySelector("#server-input").value.trim();
