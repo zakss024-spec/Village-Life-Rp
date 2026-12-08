@@ -1,0 +1,6 @@
+{
+  "appId": "com.zakss.villageliferp",
+  "appName": "Village Life RP",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
