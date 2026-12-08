@@ -1,10 +1,20 @@
+import { createServer } from "node:http";
 import { WebSocketServer } from "ws";
 import { randomUUID } from "node:crypto";
 import { clampPlayerState, parseMessage, sanitizeChat, sanitizeName } from "../shared/protocol.js";
 
 const PORT = Number(process.env.PORT || 3001);
 const MAX_PLAYERS = Math.max(1, Math.min(128, Number(process.env.MAX_PLAYERS || 32)));
-const wss = new WebSocketServer({ host: "0.0.0.0", port: PORT, maxPayload: 2048, perMessageDeflate: false });
+const httpServer = createServer((req, res) => {
+  if (req.url === "/health") {
+    res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+    res.end(JSON.stringify({ status: "ok", service: "village-life-rp", online: players.size }));
+    return;
+  }
+  res.writeHead(404, { "content-type": "application/json; charset=utf-8" });
+  res.end(JSON.stringify({ error: "Not found" }));
+});
+const wss = new WebSocketServer({ server: httpServer, maxPayload: 2048, perMessageDeflate: false });
 const players = new Map();
 
 const send = (ws, data) => {
@@ -71,4 +81,4 @@ const ticker = setInterval(() => {
   broadcast({ type: "state", players: [...players.values()].map(publicPlayer), online: players.size });
 }, 100);
 wss.on("close", () => clearInterval(ticker));
-wss.on("listening", () => console.log(`Village Life RP server listening on :${PORT}`));
+httpServer.listen(PORT, "0.0.0.0", () => console.log(`Village Life RP server listening on :${PORT}`));
